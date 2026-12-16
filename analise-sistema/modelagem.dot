@@ -1,0 +1,43 @@
+digraph UML {
+  graph [rankdir=TB, fontname="Helvetica", nodesep=0.6, ranksep=0.8, pad=0.4];
+  node  [shape=record, fontname="Helvetica", fontsize=10, style=filled, fillcolor="#fdfdf6"];
+  edge  [fontname="Helvetica", fontsize=9];
+
+  Loja [label="{Loja|- nome: String\l- telefone: String\l- instagram: String\l- aberta: boolean\l|+ abrir()\l+ fechar()\l+ estaAberta(): boolean\l}"];
+  Categoria [label="{Categoria|- id: int\l- nome: String\l- imagem: String\l|+ listarProdutos(): List\l}"];
+  Produto [label="{Produto|- id: int\l- nome: String\l- descricao: String\l- preco: decimal\l- foto: String\l- esgotado: boolean\l- emPromocao: boolean\l|+ marcarEsgotado()\l+ precoFinal(): decimal\l}"];
+  Sabor [label="{Sabor|- ingredientes: String\l- doce: boolean\l- exclusivo: boolean\l|+ podeCombinar(s: Sabor): boolean\l}"];
+  Tamanho [label="{Tamanho|- nome: String\l- fatias: int\l- maxSabores: int\l|+ aceitaSabores(qtd: int): boolean\l}"];
+  Borda [label="{Borda|- nome: String\l- preco: decimal\l}"];
+  Adicional [label="{Adicional|- nome: String\l- preco: decimal\l}"];
+  Carrinho [label="{Carrinho|- subtotal: decimal\l- observacoes: String\l|+ adicionar(i: ItemCarrinho)\l+ remover(i: ItemCarrinho)\l+ calcularSubtotal(): decimal\l+ salvarObservacao(t: String)\l}"];
+  ItemCarrinho [label="{ItemCarrinho|- quantidade: int\l- observacao: String\l- precoUnitario: decimal\l|+ calcularTotal(): decimal\l}"];
+  Pedido [label="{Pedido|- numero: int\l- data: DateTime\l- status: String\l- total: decimal\l- taxaEntrega: decimal\l- tipoEntrega: String\l|+ finalizar()\l+ cancelar()\l+ calcularTotal(): decimal\l}"];
+  Pagamento [label="{Pagamento|- forma: String\l- troco: decimal\l- valor: decimal\l|+ confirmar()\l}"];
+  Cliente [label="{Cliente|- nome: String\l- telefone: String\l|+ fazerPedido(c: Carrinho): Pedido\l}"];
+  Endereco [label="{Endereco|- rua: String\l- numero: String\l- bairro: String\l- referencia: String\l|+ formatar(): String\l}"];
+  UsuarioPainel [label="{UsuarioPainel|- login: String\l- senha: String\l|+ cadastrarProduto()\l+ alterarPreco()\l+ marcarEsgotado()\l}"];
+
+  // Composição: losango preenchido no lado do todo
+  Loja -> Categoria [arrowhead=none, arrowtail=diamond, dir=back, taillabel="1", headlabel="1..*"];
+  Carrinho -> ItemCarrinho [arrowhead=none, arrowtail=diamond, dir=back, taillabel="1", headlabel="0..*"];
+  Pedido -> ItemCarrinho [arrowhead=none, taillabel="1", headlabel="1..*", label="itens (copiados do carrinho)"];
+  Pedido -> Pagamento [arrowhead=none, arrowtail=diamond, dir=back, taillabel="1", headlabel="1"];
+  Cliente -> Endereco [arrowhead=none, arrowtail=diamond, dir=back, taillabel="1", headlabel="0..*"];
+
+  // Agregação: losango vazio
+  Categoria -> Produto [arrowhead=none, arrowtail=odiamond, dir=back, taillabel="1", headlabel="0..*"];
+
+  // Generalização
+  Sabor -> Produto [arrowhead=empty];
+
+  // Associações
+  Cliente -> Pedido [arrowhead=none, taillabel="1", headlabel="0..*", label="faz"];
+  ItemCarrinho -> Produto [arrowhead=none, taillabel="0..*", headlabel="1..2", label="escolhe"];
+  ItemCarrinho -> Tamanho [arrowhead=none, taillabel="0..*", headlabel="0..1"];
+  ItemCarrinho -> Borda [arrowhead=none, taillabel="0..*", headlabel="0..1"];
+  ItemCarrinho -> Adicional [arrowhead=none, taillabel="0..*", headlabel="0..*"];
+
+  // Dependência
+  UsuarioPainel -> Produto [style=dashed, arrowhead=open, label="administra", headlabel="0..*", taillabel="1..*"];
+}

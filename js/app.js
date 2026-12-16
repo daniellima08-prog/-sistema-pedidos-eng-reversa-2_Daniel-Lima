@@ -58,7 +58,7 @@ class PedidoController {
 document.addEventListener("DOMContentLoaded", () => {
   const controlador = new PedidoController(
     new TelaPedido(),
-    new RepositorioPedido(),
+    RepositorioPedido.getInstancia(),
     new CalculadoraDeCobranca()
   );
 

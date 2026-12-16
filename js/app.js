@@ -16,8 +16,10 @@ class PedidoController {
       return; // corrige o bug: antes o item inválido era adicionado mesmo assim
     }
 
-    const produto = CATALOGO[tipoProduto];
-    if (!produto) {
+    let produto;
+    try {
+      produto = ProdutoFactory.criar(tipoProduto);
+    } catch (erro) {
       this.tela.mostrarMensagem("Produto inválido");
       return;
     }
